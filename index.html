@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सूर्यपुरा ग्राम विकास पोर्टल</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1B3A2B;
+    --night2:#234734;
+    --gold:#E8A33D;
+    --gold-soft:#F6CB80;
+    --cream:#FBF6EC;
+    --terracotta:#C4582E;
+    --ink:#2A1F18;
+    --line:rgba(42,31,24,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Hind',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2',sans-serif;}
+  .eyebrow{font-family:'Poppins',sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:600;color:var(--terracotta);}
+
+  /* ===== NAV ===== */
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 6%;
+    background:var(--night);
+    color:var(--cream);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:700;font-size:1.25rem;}
+  .logo .sun{
+    width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, var(--gold-soft), var(--gold) 70%);
+    box-shadow:0 0 14px rgba(232,163,61,.6);
+  }
+  nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem;font-weight:500;}
+  nav ul li{cursor:default;opacity:.85;}
+  nav ul li.active{color:var(--gold);opacity:1;border-bottom:2px solid var(--gold);padding-bottom:4px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(120% 90% at 80% 0%, rgba(232,163,61,.35), transparent 60%),
+      linear-gradient(180deg, var(--night) 0%, var(--night2) 60%, var(--gold) 230%);
+    color:var(--cream);
+    overflow:hidden;
+    min-height:560px;
+    display:flex;align-items:center;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;
+    left:-10%;bottom:-40%;
+    width:70%;height:90%;
+    background:radial-gradient(circle, var(--gold) 0%, rgba(232,163,61,0) 70%);
+    opacity:.35;
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;
+    padding:70px 6%;width:100%;align-items:center;
+  }
+  .hero h1{
+    font-size:3.1rem;line-height:1.25;margin:14px 0 18px;
+    font-weight:800;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p.lead{font-size:1.08rem;max-width:520px;color:rgba(251,246,236,.85);margin-bottom:30px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    padding:13px 26px;border-radius:999px;font-weight:600;font-size:.95rem;
+    border:none;cursor:pointer;font-family:'Poppins',sans-serif;
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--gold);color:var(--ink);}
+  .btn-ghost{background:transparent;border:1.5px solid rgba(251,246,236,.4);color:var(--cream);}
+
+  /* Hero visual: sunrise growth arc */
+  .arc-card{
+    position:relative;
+    background:rgba(251,246,236,.07);
+    border:1px solid rgba(251,246,236,.18);
+    border-radius:24px;
+    padding:36px 30px;
+    backdrop-filter:blur(6px);
+  }
+  .arc-card h3{font-size:1.05rem;font-weight:600;margin-bottom:22px;color:var(--gold-soft);}
+  .sunrise-wrap{position:relative;height:170px;overflow:hidden;border-radius:16px;
+    background:linear-gradient(180deg,#284d39,#1b3a2b 60%, #14281d);
+  }
+  .sun-disc{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, #fff4d6, var(--gold) 70%);
+    box-shadow:0 0 60px rgba(232,163,61,.55);
+  }
+  .horizon{
+    position:absolute;left:0;right:0;bottom:60px;height:1px;
+    background:rgba(251,246,236,.25);
+  }
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;}
+  .stat{text-align:center;}
+  .stat b{display:block;font-family:'Baloo 2';font-size:1.5rem;color:var(--gold);}
+  .stat span{font-size:.78rem;color:rgba(251,246,236,.7);}
+
+  /* ===== SECTION GENERAL ===== */
+  section{padding:70px 6%;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 46px;}
+  .section-head h2{font-size:2.1rem;margin-top:8px;}
+
+  /* PILLARS */
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;}
+  .pillar{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:28px 24px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .pillar:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(42,31,24,.08);}
+  .pillar .icon{
+    width:50px;height:50px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;margin-bottom:16px;
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  }
+  .pillar h3{font-size:1.15rem;margin-bottom:8px;}
+  .pillar p{font-size:.92rem;color:#5b4d42;}
+
+  /* LEADER */
+  .leader{
+    background:var(--night);color:var(--cream);
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;
+    border-radius:28px;margin:0 6% 70px;padding:54px 50px;
+  }
+  .leader-photo{
+    aspect-ratio:1/1;border-radius:20px;
+    background:linear-gradient(160deg, var(--gold-soft), var(--terracotta));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-size:5rem;color:rgba(27,58,43,.35);
+  }
+  .leader blockquote{font-size:1.3rem;font-family:'Baloo 2';font-weight:600;margin:16px 0 18px;line-height:1.5;}
+  .leader cite{color:var(--gold-soft);font-style:normal;font-weight:600;}
+  .leader p.role{font-size:.85rem;color:rgba(251,246,236,.65);margin-top:4px;}
+
+  /* SOCIAL POSTS */
+  .social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;max-width:900px;margin:0 auto;}
+  .post-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 8px 24px rgba(42,31,24,.05);
+  }
+  .post-visual{
+    height:230px;position:relative;display:flex;align-items:flex-end;
+    color:var(--cream);padding:22px;
+  }
+  .post-visual.gold{background:linear-gradient(160deg,#F6CB80,#E8A33D 55%,#C4582E);}
+  .post-visual.green{background:linear-gradient(160deg,#3a6650,#1B3A2B 60%,#10261a);}
+  .post-tag{
+    position:absolute;top:18px;left:18px;
+    background:rgba(27,58,43,.85);color:var(--gold-soft);
+    font-family:'Poppins';font-size:.7rem;font-weight:600;letter-spacing:.1em;
+    padding:6px 12px;border-radius:999px;text-transform:uppercase;
+  }
+  .post-visual.green .post-tag{background:rgba(251,246,236,.15);color:var(--gold-soft);}
+  .post-headline{font-family:'Baloo 2';font-weight:700;font-size:1.4rem;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.25);}
+  .post-body{padding:20px 22px;}
+  .post-body p{font-size:.9rem;color:#5b4d42;margin-bottom:12px;}
+  .post-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#9a8a7c;font-family:'Poppins';}
+  .post-meta .handle{color:var(--terracotta);font-weight:600;}
+
+  /* PHONE MOCK */
+  .phone-section{background:var(--night2);color:var(--cream);}
+  .phone-section .section-head h2{color:var(--cream);}
+  .phone-section .eyebrow{color:var(--gold-soft);}
+  .phone-wrap{display:flex;justify-content:center;}
+  .phone{
+    width:300px;border-radius:34px;background:#0e1a13;
+    padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .phone-screen{
+    background:var(--cream);border-radius:22px;overflow:hidden;color:var(--ink);
+    height:600px;display:flex;flex-direction:column;
+  }
+  .ph-status{display:flex;justify-content:space-between;padding:10px 18px;font-size:.7rem;font-family:'Poppins';color:#9a8a7c;}
+  .ph-hero{
+    background:linear-gradient(160deg,var(--night),var(--night2) 70%, var(--gold));
+    color:var(--cream);padding:24px 18px 30px;position:relative;
+  }
+  .ph-hero .sun-mini{
+    width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff4d6,var(--gold) 70%);
+    box-shadow:0 0 24px rgba(232,163,61,.6);margin-bottom:14px;
+  }
+  .ph-hero h4{font-family:'Baloo 2';font-size:1.4rem;margin-bottom:6px;}
+  .ph-hero p{font-size:.78rem;color:rgba(251,246,236,.8);}
+  .ph-nav{display:flex;gap:10px;padding:14px 16px;overflow-x:auto;}
+  .ph-chip{
+    flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:.74rem;font-weight:600;color:var(--ink);
+    font-family:'Poppins';white-space:nowrap;
+  }
+  .ph-chip.active{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+  .ph-cards{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;}
+  .ph-card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;
+    display:flex;gap:12px;align-items:center;
+  }
+  .ph-card .ic{
+    width:42px;height:42px;border-radius:12px;flex:none;
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+    display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  }
+  .ph-card h5{font-size:.85rem;font-weight:700;margin-bottom:2px;font-family:'Hind';}
+  .ph-card p{font-size:.72rem;color:#9a8a7c;}
+  .ph-tabbar{
+    display:flex;justify-content:space-around;padding:12px 0;
+    border-top:1px solid var(--line);background:#fff;font-size:.66rem;color:#9a8a7c;font-family:'Poppins';
+  }
+  .ph-tabbar .on{color:var(--terracotta);font-weight:700;}
+
+  /* EXPLANATION */
+  .explain{background:#fff;border-top:1px solid var(--line);}
+  .explain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1000px;margin:0 auto;}
+  .explain-item{padding:20px;border-left:3px solid var(--gold);background:var(--cream);border-radius:0 14px 14px 0;}
+  .explain-item h4{font-family:'Baloo 2';margin-bottom:8px;font-size:1.05rem;}
+  .explain-item p{font-size:.9rem;color:#5b4d42;}
+
+  footer{
+    background:var(--night);color:rgba(251,246,236,.6);
+    text-align:center;padding:28px 6%;font-size:.82rem;font-family:'Poppins';
+  }
+
+  @media(max-width:860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero h1{font-size:2.2rem;}
+    .leader{grid-template-columns:1fr;padding:34px 24px;border-radius:20px;}
+    .leader-photo{max-width:220px;margin:0 auto;}
+    nav ul{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="sun"></div> सूर्यपुरा पोर्टल</div>
+  <ul>
+    <li class="active">होम</li>
+    <li>शिक्षा</li>
+    <li>किसान सेवा</li>
+    <li>पंचायत</li>
+    <li>डिजिटल पहचान</li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">सूर्यपुरा ग्राम विकास पोर्टल</p>
+      <h1>हर सुबह एक नई <span>शुरुआत</span>,<br>हर गांव की अपनी <span>पहचान</span></h1>
+      <p class="lead">शिक्षा, खेती, सड़क और पंचायत सेवाओं को एक मंच पर लाकर — सूर्यपुरा को आत्मनिर्भर, डिजिटल और गौरवशाली गांव बनाने का संकल्प।</p>
+      <div class="cta-row">
+        <button class="btn btn-primary">अपना डिजिटल पहचान कार्ड बनाएं</button>
+        <button class="btn btn-ghost">विकास रिपोर्ट देखें</button>
+      </div>
+    </div>
+    <div class="arc-card">
+      <h3>सूर्यपुरा विकास सूचकांक — 2026</h3>
+      <div class="sunrise-wrap">
+        <div class="horizon"></div>
+        <div class="sun-disc"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><b>92%</b><span>स्कूल नामांकन</span></div>
+        <div class="stat"><b>14 KM</b><span>नई सड़कें</span></div>
+        <div class="stat"><b>3,400+</b><span>डिजिटल पहचान</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PILLARS -->
+<section>
+  <div class="section-head">
+    <p class="eyebrow">विकास के स्तंभ</p>
+    <h2>सूर्यपुरा को आगे ले जाने वाले पाँच क्षेत्र</h2>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="icon">📚</div>
+      <h3>शिक्षा</h3>
+      <p>हर बच्चे तक डिजिटल कक्षा और छात्रवृत्ति की जानकारी, स्कूल प्रदर्शन ट्रैकर के साथ।</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">🌾</div>
+      <h3>किसान सेवा</h3>
+      <p>मंडी भाव, बीज-खाद सब्सिडी और मौसम चेतावनी — एक क्लिक में किसानों के लिए।</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">🛣️</div>
+      <h3>सड़क व अधोसंरचना</h3>
+      <p>गांव की सड़कों की स्थिति, नए निर्माण कार्यों की लाइव प्रगति रिपोर्ट।</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">🏛️</div>
+      <h3>पंचायत सेवाएं</h3>
+      <p>प्रमाण-पत्र, शिकायत निवारण और बैठक की सूचनाएं — पारदर्शी पंचायत व्यवस्था।</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">🪪</div>
+      <h3>डिजिटल पहचान</h3>
+      <p>हर ग्रामीण को मिलेगा एक यूनिक डिजिटल पहचान कार्ड — सेवाओं तक सीधी पहुंच के लिए।</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEADER -->
+<section style="padding-top:0;">
+  <div class="leader">
+    <div class="leader-photo">सू</div>
+    <div>
+      <p class="eyebrow" style="color:var(--gold-soft);">विकास दूत का संदेश</p>
+      <blockquote>"सूर्यपुरा का हर सूरज एक नया वादा लेकर आता है — शिक्षा का, सम्मान का, और आत्मनिर्भरता का। यह पोर्टल हमारे गांव की आवाज़ और प्रगति, दोनों का आईना है।"</blockquote>
+      <cite>— रामस्वरूप मीणा</cite>
+      <p class="role">विकास दूत, सूर्यपुरा ग्राम पंचायत</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL POSTS -->
+<section>
+  <div class="section-head">
+    <p class="eyebrow">सोशल मीडिया अभियान</p>
+    <h2>सूर्यपुरा की कहानी, गांव से दुनिया तक</h2>
+  </div>
+  <div class="social-grid">
+    <div class="post-card">
+      <div class="post-visual gold">
+        <span class="post-tag">शिक्षा अभियान</span>
+        <div class="post-headline">हर बच्चा पढ़े, हर सपना उड़े ✏️</div>
+      </div>
+      <div class="post-body">
+        <p>सूर्यपुरा के स्कूल में नया डिजिटल लैब शुरू — अब बच्चे सीखेंगे टेक्नोलॉजी के साथ भविष्य की तैयारी।</p>
+        <div class="post-meta"><span class="handle">@SuryapuraVikas</span><span>❤ 1.2k · टिप्पणी 84</span></div>
+      </div>
+    </div>
+    <div class="post-card">
+      <div class="post-visual green">
+        <span class="post-tag">किसान गौरव</span>
+        <div class="post-headline">मिट्टी से मेहनत, मेहनत से मिसाल 🌱</div>
+      </div>
+      <div class="post-body">
+        <p>सूर्यपुरा के किसानों को अब मंडी भाव और सब्सिडी की जानकारी सीधे मोबाइल पर — पंचायत पोर्टल से जुड़ें।</p>
+        <div class="post-meta"><span class="handle">@SuryapuraVikas</span><span>❤ 980 · टिप्पणी 56</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHONE MOCK -->
+<section class="phone-section">
+  <div class="section-head">
+    <p class="eyebrow">मोबाइल अनुभव</p>
+    <h2>हर सेवा, अब आपकी जेब में</h2>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="ph-status"><span>9:41</span><span>🔋 100%</span></div>
+        <div class="ph-hero">
+          <div class="sun-mini"></div>
+          <h4>नमस्ते, रामलाल जी 🙏</h4>
+          <p>सूर्यपुरा पोर्टल पर आपका स्वागत है</p>
+        </div>
+        <div class="ph-nav">
+          <div class="ph-chip active">होम</div>
+          <div class="ph-chip">शिक्षा</div>
+          <div class="ph-chip">किसान</div>
+          <div class="ph-chip">पंचायत</div>
+          <div class="ph-chip">पहचान</div>
+        </div>
+        <div class="ph-cards">
+          <div class="ph-card">
+            <div class="ic">🪪</div>
+            <div><h5>डिजिटल पहचान कार्ड</h5><p>अपना ग्राम पहचान कार्ड डाउनलोड करें</p></div>
+          </div>
+          <div class="ph-card">
+            <div class="ic">🌾</div>
+            <div><h5>आज का मंडी भाव</h5><p>गेहूं ₹2,180 / क्विंटल</p></div>
+          </div>
+          <div class="ph-card">
+            <div class="ic">🛣️</div>
+            <div><h5>सड़क निर्माण अपडेट</h5><p>मुख्य मार्ग — 70% पूर्ण</p></div>
+          </div>
+          <div class="ph-card">
+            <div class="ic">🏛️</div>
+            <div><h5>पंचायत सूचना</h5><p>15 जून — ग्राम सभा बैठक</p></div>
+          </div>
+          <div class="ph-card">
+            <div class="ic">📚</div>
+            <div><h5>छात्रवृत्ति फॉर्म</h5><p>अंतिम तिथि: 30 जून 2026</p></div>
+          </div>
+        </div>
+        <div class="ph-tabbar">
+          <span class="on">होम</span><span>सेवाएं</span><span>सूचना</span><span>प्रोफाइल</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLANATION -->
+<section class="explain">
+  <div class="section-head">
+    <p class="eyebrow">डिज़ाइन सोच</p>
+    <h2>यह डिज़ाइन ऐसा क्यों बनाया गया?</h2>
+  </div>
+  <div class="explain-grid">
+    <div class="explain-item">
+      <h4>🌅 "सूर्यपुरा" थीम का सार</h4>
+      <p>नाम से प्रेरित सूर्योदय रंग पैलेट (गहरा हरा + सुनहरा गोल्ड) — उम्मीद, नई शुरुआत और ग्रामीण ऊर्जा का प्रतीक है, जो सरकारी पोर्टल जैसा रूखा नहीं बल्कि भावनात्मक और प्रीमियम लगता है।</p>
+    </div>
+    <div class="explain-item">
+      <h4>🎯 एक पोर्टल, पाँच सेवाएं</h4>
+      <p>शिक्षा, किसान, सड़क, पंचायत और डिजिटल पहचान — सभी को साफ "पिलर कार्ड्स" में दिखाया गया है ताकि उपयोगकर्ता तुरंत समझ सके कि पोर्टल किसके लिए है।</p>
+    </div>
+    <div class="explain-item">
+      <h4>👤 विकास दूत का चेहरा</h4>
+      <p>एक नेता का कोट सेक्शन भरोसा और मानवीय जुड़ाव बनाता है — ग्रामीण विकास सिर्फ डेटा नहीं, बल्कि लोगों की कहानी है।</p>
+    </div>
+    <div class="explain-item">
+      <h4>📱 मोबाइल-फर्स्ट सोच</h4>
+      <p>ज्यादातर ग्रामीण उपयोगकर्ता मोबाइल से एक्सेस करेंगे, इसलिए फोन मॉकअप में होम स्क्रीन को कार्ड-आधारित और एक-हाथ से चलाने योग्य बनाया गया।</p>
+    </div>
+    <div class="explain-item">
+      <h4>📣 सोशल पोस्ट्स</h4>
+      <p>दो प्रचार पोस्ट (शिक्षा व किसान) यह दिखाते हैं कि पोर्टल सिर्फ वेबसाइट नहीं बल्कि एक जन-जागरण अभियान भी है।</p>
+    </div>
+    <div class="explain-item">
+      <h4>✨ प्रीमियम फील</h4>
+      <p>राउंडेड कार्ड्स, सॉफ्ट शैडो और सूर्योदय ग्रेडिएंट से डिज़ाइन सरकारी न लगकर एक मॉडर्न स्टार्टअप-स्तरीय प्रोडक्ट जैसा प्रीमियम बनता है।</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 सूर्यपुरा ग्राम विकास पोर्टल — एक डेमो प्रस्तुति | Fictional Demo for Portfolio</footer>
+
+</body>
+</html>
